@@ -1,6 +1,7 @@
 'use client';
 
 import { motion, useScroll, useSpring } from 'framer-motion';
+import { BASE_PATH } from '@/utils/basePath';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
@@ -136,7 +137,7 @@ export default function Header() {
         >
           {/* В тёмной теме инвертируем логотип, чтобы синий читался на тёмном */}
           <Image
-            src="/logo-svg.svg"
+            src={`${BASE_PATH}/logo-svg.svg`}
             width={1054}
             height={200}
             alt="Voterpool"
@@ -144,7 +145,7 @@ export default function Header() {
             priority
           />
           <Image
-            src="/logo-svg.svg"
+            src={`${BASE_PATH}/logo-svg.svg`}
             width={1054}
             height={200}
             alt="Voterpool"

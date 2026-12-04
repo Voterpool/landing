@@ -1,4 +1,5 @@
 import type { NextConfig } from 'next';
+import { BASE_PATH } from './utils/basePath';
 
 const nextConfig: NextConfig = {
   /* config options here */
@@ -6,7 +7,7 @@ const nextConfig: NextConfig = {
   images: {
     unoptimized: true,
   },
-  basePath: '/landing',
+  basePath: BASE_PATH,
 };
 
 export default nextConfig;

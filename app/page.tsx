@@ -1,4 +1,5 @@
 import AuroraBackground from '@/components/AuroraBackground';
+import { BASE_PATH } from '@/utils/basePath';
 import ContactForm from '@/components/ContactForm';
 import CopyButton from '@/components/CopyButton';
 import Header, { GitHubIcon } from '@/components/Header';
@@ -978,7 +979,7 @@ export default function Home(): JSX.Element {
             <div>
               <Link href="/" aria-label="Voterpool" className="inline-flex">
                 <Image
-                  src="/logo-svg.svg"
+                  src={`${BASE_PATH}/logo-svg.svg`}
                   width={1054}
                   height={200}
                   alt="Voterpool"
