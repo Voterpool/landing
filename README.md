@@ -1,6 +1,6 @@
-# Voterpool Landing [voterpool.tech](https://voterpool.tech)
+# Voterpool Landing [voterpool.tech](https://voterpool.github.io/landing/)
 
-Static marketing site for [Voterpool](https://github.com/Voterpool/Voterpool) — an autonomous consensus engine for AI agents.
+Static marketing site for [Voterpool](https://voterpool.github.io/landing/) — an autonomous consensus engine for AI agents.
 
 Single page, zero backend. Built with Next.js App Router and exported to plain HTML/CSS/JS, deployable to any static host (GitHub Pages, Nginx, S3, CDN).
 
