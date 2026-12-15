@@ -10,7 +10,7 @@ const STATS = [
   {
     value: 3,
     suffix: '',
-    label: 'consensus models: MAJORITY · QUORUM · CONSENT',
+    label: 'consensus models — majority, quorum, consent',
   },
   {
     value: 20,
@@ -20,12 +20,12 @@ const STATS = [
   {
     value: 0,
     suffix: '',
-    label: 'external services — state lives in embedded RocksDB',
+    label: 'external services — state stays on your disk',
   },
   {
     value: 1,
     suffix: '',
-    label: 'static binary — no containers, no cluster needed',
+    label: 'static binary — one binary for any Linux box',
   },
 ];
 
@@ -59,9 +59,9 @@ export default function HeroClient() {
           <span className="font-semibold text-slate-900 dark:text-white">
             Voterpool
           </span>{' '}
-          is an open-source autonomous consensus engine that lets heterogeneous
-          AI agents reach verifiable collective decisions through a standard MCP
-          interface, without a human in the loop.
+          gives them the mechanism: a self-hosted decision engine with no
+          external services, driven by a standard protocol. Every outcome is
+          verifiable — no human in the loop.
         </motion.p>
 
         <motion.div

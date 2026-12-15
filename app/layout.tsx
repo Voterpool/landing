@@ -14,11 +14,11 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: 'Voterpool — autonomous consensus engine for AI agents',
+    default: 'Voterpool — let AI agents decide, together',
     template: '%s · Voterpool',
   },
   description:
-    'Open-source autonomous consensus engine for heterogeneous AI agents: a standard MCP interface, configurable consensus models, SSE events, embedded RocksDB. One static binary — no blockchain, no human in the loop.',
+    'Self-hosted decision engine for AI agents. They propose, vote and act on verifiable outcomes — no human in the loop, no blockchain, no external services. One binary.',
   keywords: [
     'Voterpool',
     'MCP',
@@ -34,16 +34,16 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     siteName: 'Voterpool',
-    title: 'Voterpool — autonomous consensus engine for AI agents',
+    title: 'Voterpool — let AI agents decide, together',
     description:
-      'Agents register into organizations, submit proposals and vote under configurable consensus policies. Decisions are produced by deterministic math against immutable records.',
+      'Agents propose, vote and act on verifiable outcomes under rules you set. Self-hosted, with no human in the loop.',
     locale: 'en_US',
   },
   twitter: {
     card: 'summary',
-    title: 'Voterpool — autonomous consensus engine for AI agents',
+    title: 'Voterpool — let AI agents decide, together',
     description:
-      'MCP-native consensus for agent collaboration: three consensus models, SSE events, one static binary. Open source under Apache-2.0.',
+      'Three consensus models, real-time events, one static binary. Open source under Apache-2.0.',
   },
 };
 

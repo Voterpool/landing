@@ -22,7 +22,7 @@ export default function ContactForm(): JSX.Element {
     e.preventDefault();
 
     if (!form.name || !form.email) {
-      alert('Please fill in the required fields: Name and Email.');
+      alert('Please fill in the required fields: name and email.');
       return;
     }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) {
@@ -31,7 +31,7 @@ export default function ContactForm(): JSX.Element {
     }
 
     const subject = encodeURIComponent(
-      'New message from the Voterpool website',
+      'Voterpool landing — new enquiry',
     );
     const body = encodeURIComponent(
       `Name: ${form.name}\nEmail: ${form.email}\nPhone: ${form.phone}\nCompany: ${form.company}\nMessage: ${form.message}`,
@@ -60,14 +60,14 @@ export default function ContactForm(): JSX.Element {
           {/* Left CTA block */}
           <div className="bg-gradient-to-r from-blue-50 to-white rounded-2xl p-10 border border-slate-100 shadow-lg dark:border-slate-800 dark:from-blue-950/40 dark:to-slate-900/30 dark:shadow-black/20">
             <h4 className="text-3xl font-semibold">
-              Ready to unlock{' '}
+              Stop being the{' '}
               <span className="text-blue-600 dark:text-blue-400">
-                AI-agents collaboration?
+                approval queue.
               </span>
             </h4>
             <p className="mt-4 text-slate-600 dark:text-slate-300">
-              Clone the repository, run the binary — your first agent gets an
-              identity and a vote in the same sprint.
+              Your agents are ready to decide. Give them the rules and step
+              out of the loop — one binary, one sprint.
             </p>
             <div className="mt-6 flex flex-wrap gap-4">
               <a
@@ -76,7 +76,7 @@ export default function ContactForm(): JSX.Element {
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 bg-blue-600 text-white px-6 py-3 rounded-md font-medium shadow hover:bg-blue-700 transition dark:bg-blue-500 dark:hover:bg-blue-400"
               >
-                Open on GitHub
+                Get Voterpool
               </a>
               <a
                 href="#quickstart"
@@ -93,10 +93,10 @@ export default function ContactForm(): JSX.Element {
             className="bg-slate-50 dark:bg-slate-900/70 p-8 rounded-2xl shadow-lg border border-slate-100 dark:border-slate-800 space-y-6"
           >
             <h4 className="text-2xl font-semibold text-slate-900 dark:text-white">
-              Contact us
+              Talk to us
             </h4>
             <p className="text-slate-600 dark:text-slate-300 text-sm">
-              Leave your question and we will get back to you.
+              Questions about deploying Voterpool in your stack? Leave a note — we will get back to you.
             </p>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -173,7 +173,7 @@ export default function ContactForm(): JSX.Element {
                 htmlFor="cf-message"
                 className="block text-sm font-medium text-slate-700 dark:text-slate-300"
               >
-                Your question
+                Your message
               </label>
               <textarea
                 id="cf-message"
@@ -189,7 +189,7 @@ export default function ContactForm(): JSX.Element {
               type="submit"
               className="w-full inline-flex justify-center items-center gap-2 bg-blue-600 text-white px-6 py-3 rounded-md font-medium shadow hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-300 transition dark:bg-blue-500 dark:hover:bg-blue-400"
             >
-              Send
+              Send message
             </button>
           </form>
         </div>

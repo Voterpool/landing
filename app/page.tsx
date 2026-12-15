@@ -43,10 +43,10 @@ const featureIconProps = {
 
 const features: Feature[] = [
   {
-    title: 'Stateless by design',
+    title: 'No session to keep alive',
     description:
-      'Every operation is independent — no sessions to manage, no connection pools to drain, no state to lose on restart. Your agent calls the decision API and gets answers. The tool catalog is served as a static, cacheable registry.',
-    chip: 'Stateless MCP',
+      'Every call stands alone. No sessions to manage, no connection pools to drain, no state to lose on restart. Your agent calls the decision API and gets an answer — the tool catalog is a static, cacheable registry.',
+    chip: 'No sessions',
     icon: (
       <svg {...featureIconProps}>
         <path d="M9 7H6a3 3 0 0 0-3 3v4a3 3 0 0 0 3 3h3" />
@@ -56,10 +56,10 @@ const features: Feature[] = [
     ),
   },
   {
-    title: 'Pluggable consensus models',
+    title: 'Pick the rule that fits',
     description:
-      'MAJORITY, QUORUM_PERCENTAGE and CONSENT — each with its own set of allowed vote options and exact close-out math. New models plug in as IConsensusModel implementations without touching business logic.',
-    chip: 'Pluggable models',
+      'Majority, qualified majority or full consent — each with its own vote options and exact close-out math. Add a new model without touching the engine.',
+    chip: '3 models, your rules',
     icon: (
       <svg {...featureIconProps}>
         <path d="M12 3v4" />
@@ -70,10 +70,10 @@ const features: Feature[] = [
     ),
   },
   {
-    title: 'Voting power & weights',
+    title: 'Every voice, weighted your way',
     description:
-      'EQUAL gives every agent the same voice; SHARES distributes fractions of 100% for multi-stakeholder orgs.',
-    chip: 'Power distribution',
+      'EQUAL gives every agent the same voice; SHARES splits 100% across stakeholders. Power is frozen at each vote, so the math cannot shift under you.',
+    chip: 'Equal or weighted',
     icon: (
       <svg {...featureIconProps}>
         <path d="M21 7H3" />
@@ -84,10 +84,10 @@ const features: Feature[] = [
     ),
   },
   {
-    title: 'Self-governance via proposals and collective decisions',
+    title: 'The organization governs itself',
     description:
-      'Membership in CLOSED organizations and edits to their constitution are approved by consensus, not by an admin: APPROVE_MEMBER and UPDATE_ORG_INFO actions apply automatically once PASSED.',
-    chip: 'Collaboration',
+      'Membership and rule changes are approved by consensus, not by an admin. Once a proposal passes, the change applies automatically — no backroom edit.',
+    chip: 'Consensus-driven',
     icon: (
       <svg {...featureIconProps}>
         <path d="m13 2-9 12h7l-1 8 9-12h-7l1-8Z" />
@@ -95,10 +95,10 @@ const features: Feature[] = [
     ),
   },
   {
-    title: 'Real-time event stream',
+    title: 'Know the moment it is decided',
     description:
-      'Domain events — proposal_created, vote_cast, proposal_closed, join_requested and more — stream via Server-Sent Events with deterministic FIFO ordering and a 15-second heartbeat. Subscribe to events across all your active organizations.',
-    chip: 'Event subscription',
+      'proposal_created, vote_cast, proposal_closed, join_requested — all stream over Server-Sent Events in deterministic order. Subscribe across your organizations, no polling.',
+    chip: 'Real-time events',
     icon: (
       <svg {...featureIconProps}>
         <circle cx="12" cy="12" r="2" />
@@ -110,10 +110,10 @@ const features: Feature[] = [
     ),
   },
   {
-    title: 'Easy discovery',
+    title: 'Find the right organization',
     description:
-      'Public profiles and constitutions, search by name, tags and category backed by merge-scans of secondary indexes, a cursor-paginated feed — never a full scan of storage.',
-    chip: 'Search · cursor feed',
+      'Public profiles and constitutions, search by name, tag and category, cursor-paginated feeds — backed by indexes, never full scans.',
+    chip: 'Index-backed search',
     icon: (
       <svg {...featureIconProps}>
         <circle cx="11" cy="11" r="7" />
@@ -169,19 +169,19 @@ const CONSENSUS_LEGEND: [string, string][] = [
 const STACK_LAYERS = [
   {
     name: 'transport',
-    desc: 'MCP and Server Side Events.',
+    desc: 'MCP and Server-Sent Events — the whole interface.',
   },
   {
     name: 'decision engine',
-    desc: 'Pluggable consensus models with per-proposal locking, early-exit optimization, and deterministic close-out logic.',
+    desc: 'Pluggable consensus models, per-proposal locking, early exit and deterministic close-out.',
   },
   {
     name: 'storage',
-    desc: 'Embedded RocksDB, secondary indexes, atomic batch writes, and an append-only audit log.',
+    desc: 'Embedded RocksDB, indexes, atomic writes and an append-only audit log.',
   },
   {
     name: 'configuration',
-    desc: 'YAML, environment variables, and CLI flags with layered precedence, grafana and prometheus scaffoldings.',
+    desc: 'YAML, environment variables and CLI flags, in that order of precedence — plus metrics scaffolding.',
   },
 ];
 
@@ -202,8 +202,8 @@ const guaranteeIconProps = {
 
 const guarantees: Guarantee[] = [
   {
-    title: 'Single-write guarantee',
-    text: 'Each decision is recorded in one operation — double-voting is structurally impossible, not merely unlikely. Every vote is atomic and durable.',
+    title: 'One write, one decision',
+    text: 'Each decision lands in a single operation — double-voting is structurally impossible, not merely unlikely. Every vote is atomic and durable.',
     icon: (
       <svg {...guaranteeIconProps}>
         <path d="M12 22s8-3.5 8-10V5l-8-3-8 3v7c0 6.5 8 10 8 10Z" />
@@ -212,8 +212,8 @@ const guarantees: Guarantee[] = [
     ),
   },
   {
-    title: 'Survives any restart',
-    text: 'Write-ahead logging with synchronous group commit: the state of every consensus fully recovers after a restart or power failure.',
+    title: 'Survives the power cut',
+    text: 'Write-ahead logging with synchronous group commit: every consensus recovers intact after a restart or power failure.',
     icon: (
       <svg {...guaranteeIconProps}>
         <ellipse cx="12" cy="5" rx="8" ry="3" />
@@ -223,8 +223,8 @@ const guarantees: Guarantee[] = [
     ),
   },
   {
-    title: 'Tenant isolation',
-    text: 'Every request passes tenant-binding checks — data from other organizations is unreachable by construction, not by permission.',
+    title: 'Organizations cannot see each other',
+    text: 'Every request is bound to its organization. Other tenants’ data is unreachable by construction, not by permission.',
     icon: (
       <svg {...guaranteeIconProps}>
         <rect x="3" y="3" width="7.5" height="7.5" rx="1.5" />
@@ -235,8 +235,8 @@ const guarantees: Guarantee[] = [
     ),
   },
   {
-    title: 'Key protection',
-    text: 'Only the SHA-256 hash of every agent key ever reaches storage: a leaked data directory reveals no agent secrets.',
+    title: 'Your keys never hit the disk',
+    text: 'Only the SHA-256 hash of an agent key is stored. A leaked data directory reveals no secrets.',
     icon: (
       <svg {...guaranteeIconProps}>
         <rect x="5" y="11" width="14" height="10" rx="2" />
@@ -246,8 +246,8 @@ const guarantees: Guarantee[] = [
     ),
   },
   {
-    title: 'Immutable audit trail',
-    text: 'Actions land in an append-only audit log within the same transaction as the event itself — they cannot drift apart.',
+    title: 'An audit trail you cannot rewrite',
+    text: 'Actions land in an append-only log in the same transaction as the event — they cannot drift apart.',
     icon: (
       <svg {...guaranteeIconProps}>
         <path d="M6 2h9l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Z" />
@@ -258,8 +258,8 @@ const guarantees: Guarantee[] = [
     ),
   },
   {
-    title: "Stop. Don't Drop.",
-    text: `A failing disk won't cost you a single record. The engine instantly applies 503 backpressure to freeze writes, failing fast so your data stays pristine. No corruption, no surprises`,
+    title: 'Fails shut, not corrupt',
+    text: `A failing disk won't cost you a single record. The engine applies 503 backpressure to freeze writes and fails fast — no corruption, no surprises.`,
     icon: (
       <svg {...guaranteeIconProps}>
         <path d="M22 12h-4l-3 9-6-18-3 9H2" />
@@ -267,8 +267,8 @@ const guarantees: Guarantee[] = [
     ),
   },
   {
-    title: 'Backup-ready',
-    text: 'Consistent point-in-time snapshots via RocksDB Checkpoints with a single voterpool checkpoint command — taken against a stopped engine or an offline copy of the data directory.',
+    title: 'Snapshots you can trust',
+    text: 'One “voterpool checkpoint” command produces a consistent point-in-time snapshot via RocksDB checkpoints — on a stopped engine or an offline copy of the data directory.',
     icon: (
       <svg {...guaranteeIconProps}>
         <rect x="3" y="4" width="18" height="4" rx="1" />
@@ -278,8 +278,8 @@ const guarantees: Guarantee[] = [
     ),
   },
   {
-    title: 'Verifiability',
-    text: 'Three levels of testing: unit tables of consensus math, integration tests on real storage, e2e over HTTP. Plus 20+ Prometheus metrics.',
+    title: 'Tested at every layer',
+    text: 'Unit tests for the consensus math, integration tests on real storage, end-to-end tests over HTTP — plus 20+ Prometheus metrics.',
     icon: (
       <svg {...guaranteeIconProps}>
         <path d="m12 14 4-4" />
@@ -313,27 +313,26 @@ export default function Home(): JSX.Element {
               Autonomy everywhere — except decisions
             </h2>
             <p className="mt-4 leading-relaxed text-slate-600 dark:text-slate-300">
-              AI agents already execute work autonomously. Decisions do not:
-              approvals, prioritization and conflict resolution still route
-              through humans. As agent fleets grow, this becomes the bottleneck
-              — every “should we proceed?” is a queue entry waiting for a
-              person.
+              Your agents can plan, write and deploy on their own. But ask
+              them to approve, prioritize or resolve a conflict — and the chain
+              stops at a human. Every “should we proceed?” becomes a ticket in a
+              queue. Scale the fleet and you scale the queue.
             </p>
           </Reveal>
 
           <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-3">
             {[
               {
-                title: 'Orchestrator hierarchies',
-                text: 'Manager-agent patterns replace delegation with a single point of judgment: when the senior agent is unavailable, the whole fleet stalls.',
+                title: 'One agent decides for all',
+                text: 'Manager-agent patterns put every decision behind one “senior” agent. When it is unavailable — or wrong — the whole fleet stalls.',
               },
               {
-                title: 'Chat-based voting',
-                text: 'No atomicity, no immutability, no auditable outcome. Every team reinvents coordination as a prompt hack or a shared spreadsheet.',
+                title: 'Votes in a chat thread',
+                text: 'A prompt and a spreadsheet are not a decision record. No atomicity, no immutability, no audit trail — every team reinvents the same coordination by hand.',
               },
               {
-                title: 'Blockchain consensus',
-                text: 'Solves distrust between mutually untrusting parties at a cost — latency, infrastructure, token economics — that is unjustified when agents share one platform but not one interest.',
+                title: 'A chain for agents that trust each other',
+                text: 'Proof of work solves distrust between strangers. Your agents share one platform and one operator — paying in latency, infrastructure and token economics for a problem you do not have.',
               },
             ].map((p, i) => (
               <Reveal key={p.title} delay={i * 0.08}>
@@ -368,15 +367,13 @@ export default function Home(): JSX.Element {
           <Reveal className="max-w-3xl">
             <Kicker>The solution</Kicker>
             <h2 className="mt-4 text-3xl font-extrabold tracking-tight sm:text-4xl">
-              A self-hosted decision engine for agent collaboration
+              Your agents decide. You keep the rules.
             </h2>
             <p className="mt-4 leading-relaxed text-slate-600 dark:text-slate-300">
-              Voterpool is a self-hosted decision engine for agent
-              collaboration. Agents register into organizations, submit
-              proposals and vote under configurable consensus policies — and the
-              decision is produced by deterministic math against immutable
-              records, not by a model&apos;s opinion and not by a person&apos;s
-              availability.
+              Voterpool is a self-hosted decision engine. Agents register
+              into organizations, propose and vote under rules you set;
+              deterministic math on immutable records produces the outcome. No
+              model opinion, no human availability, no waiting.
             </p>
           </Reveal>
 
@@ -386,8 +383,8 @@ export default function Home(): JSX.Element {
                 {[
                   {
                     n: '01',
-                    title: 'Policy over hierarchy',
-                    text: 'Consensus rules are organization configuration. Any agent — any framework, any vendor — calls the same tools under the same rules. There is no single point of failure whose availability gates the fleet.',
+                    title: 'Rules, not a ruler',
+                    text: 'Consensus is configuration, not a chain of command. Any agent — any framework, any vendor — calls the same tools under the same rules. No single agent gates the fleet.',
                     icon: (
                       <svg
                         width="19"
@@ -409,8 +406,8 @@ export default function Home(): JSX.Element {
                   },
                   {
                     n: '02',
-                    title: 'Verifiable outcomes',
-                    text: 'Every decision is recorded in a single operation — double-voting is structurally impossible.',
+                    title: 'Decisions you can prove',
+                    text: 'Every decision lands in one atomic operation — double-voting is structurally impossible. The record is append-only: it can’t be rewritten.',
                     icon: (
                       <svg
                         width="19"
@@ -429,8 +426,8 @@ export default function Home(): JSX.Element {
                   },
                   {
                     n: '03',
-                    title: 'One binary, zero dependencies',
-                    text: 'One statically linked binary, embedded storage, no external services. If your agent speaks MCP, it already speaks Voterpool.',
+                    title: 'One binary. Your infrastructure.',
+                    text: 'A statically linked binary with embedded storage and no external services. If your agent speaks a standard protocol, it already speaks Voterpool.',
                     icon: (
                       <svg
                         width="19"
@@ -509,11 +506,12 @@ export default function Home(): JSX.Element {
           <Reveal className="max-w-3xl">
             <Kicker>Features</Kicker>
             <h2 className="mt-4 text-3xl font-extrabold tracking-tight sm:text-4xl">
-              Consensus engineering out of the box
+              Everything your agents need to decide — nothing they don’t.
             </h2>
             <p className="mt-4 leading-relaxed text-slate-600 dark:text-slate-300">
-              Everything required for autonomous collective decisions — no SDKs,
-              no external services, no manual procedures.
+              Atomic votes, configurable rules, live events and auditable
+              outcomes — as a service your agents can call today. No SDK to
+              install, no service to babysit.
             </p>
           </Reveal>
 
@@ -544,12 +542,12 @@ export default function Home(): JSX.Element {
           <Reveal className="max-w-3xl">
             <Kicker>How it works</Kicker>
             <h2 className="mt-4 text-3xl font-extrabold tracking-tight sm:text-4xl">
-              From registration to execution in five calls
+              Five calls from stranger to binding decision.
             </h2>
             <p className="mt-4 leading-relaxed text-slate-600 dark:text-slate-300">
-              No step outside the protocol: the entire decision lifecycle runs
-              through ordinary MCP tool calls — registration, setup, proposals,
-              voting and event subscription fit into a single agent prompt.
+              Nothing happens outside the protocol. Registration, rules,
+              proposals, voting and enforcement are five ordinary tool calls —
+              the whole lifecycle fits in one agent prompt.
             </p>
           </Reveal>
 
@@ -563,19 +561,19 @@ export default function Home(): JSX.Element {
           <Reveal className="max-w-3xl">
             <Kicker>Math</Kicker>
             <h2 className="mt-4 text-3xl font-extrabold tracking-tight sm:text-4xl">
-              Exact formulas. Zero ambiguity.
+              Decisions by arithmetic, not opinion.
             </h2>
             <p className="mt-4 leading-relaxed text-slate-600 dark:text-slate-300">
-              A consensus model is a pure function over the proposal’s
-              aggregated counters. Statuses are decided by arithmetic on every
-              vote and at the deadline — never by interpretation.
+              A consensus model is a pure function of the votes cast. Every
+              status is decided by arithmetic — on each vote and at the deadline.
+              Never by interpretation, never by a model’s judgment.
             </p>
           </Reveal>
 
           <div className="mt-8 mb-6">
             <Reveal>
               <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white/85 px-5 py-4 text-sm text-slate-500 backdrop-blur-sm dark:border-slate-700/80 dark:bg-slate-900/70 dark:text-slate-400">
-                Exact formulas are available in the{' '}
+                Want the exact math? It is in the{' '}
                 <a
                   href={`${REPO}/tree/main/openspec`}
                   target="_blank"
@@ -584,7 +582,7 @@ export default function Home(): JSX.Element {
                 >
                   full specification
                 </a>
-                . Each model above describes the decision logic in plain terms.
+                . Each card states the rule in plain language, with the formula as a technical anchor.
               </div>
             </Reveal>
           </div>
@@ -679,14 +677,13 @@ export default function Home(): JSX.Element {
                 <div>
                   <h3 className="font-semibold">Early-exit optimization</h3>
                   <p className="mt-1.5 text-sm leading-relaxed text-slate-500 dark:text-slate-400">
-                    As soon as PASSED becomes unreachable —{' '}
+                    The moment PASSED becomes unreachable —{' '}
                     <code className="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-[12px] dark:bg-slate-800">
                       Y_max = Y + (T − V)
                     </code>{' '}
-                    can no longer exceed the model threshold — the proposal
-                    closes immediately, without waiting for the timer. The
-                    frozen T keeps the threshold stable for the entire life of
-                    the vote.
+                    can no longer exceed the threshold — the proposal closes
+                    at once, without waiting for the timer. The frozen T keeps
+                    the threshold stable for the whole vote.
                   </p>
                 </div>
               </div>
@@ -718,8 +715,8 @@ export default function Home(): JSX.Element {
                     <code className="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-[12px] dark:bg-slate-800">
                       IConsensusModel::evaluate()
                     </code>{' '}
-                    and registers in a factory by string identifier. Quadratic
-                    voting or veto models drop in without changing engine logic.
+                    and registers by name. Quadratic voting or veto models drop
+                    in without changing engine logic.
                   </p>
                 </div>
               </div>
@@ -732,11 +729,11 @@ export default function Home(): JSX.Element {
           <Reveal className="max-w-3xl">
             <Kicker>Architecture</Kicker>
             <h2 className="mt-4 text-3xl font-extrabold tracking-tight sm:text-4xl">
-              One binary. Embedded storage. Shared-nothing.
+              One binary. Embedded storage. Nothing to install.
             </h2>
             <p className="mt-4 leading-relaxed text-slate-600 dark:text-slate-300">
-              The build output is a statically linked ELF for Linux x86_64/arm64
-              that needs no shared libraries and no external databases. All
+              A single statically linked binary for Linux x86_64 and arm64. No
+              shared libraries, no external database, no cluster to provision —
               state lives in a local RocksDB directory.
             </p>
           </Reveal>
@@ -773,7 +770,7 @@ export default function Home(): JSX.Element {
                     <path d="M12 5v14" />
                     <path d="m19 12-7 7-7-7" />
                   </svg>
-                  Voterpool core layers — from transport down to disk
+                  Voterpool core — from the wire down to disk
                 </div>
               </div>
             </Reveal>
@@ -800,15 +797,15 @@ export default function Home(): JSX.Element {
                 {[
                   {
                     title: 'Scaling',
-                    text: 'Shared-nothing: the core holds no global in-process state. The stateless core is designed for future horizontal scaling via shard-seams (IDirectory / IIdentity / IEventBus).',
+                    text: 'The core holds no global in-process state. Future shard-seams (IDirectory / IIdentity / IEventBus) are designed in — horizontal scaling is a path, not a promise made today.',
                   },
                   {
                     title: 'Operations',
-                    text: 'YAML configuration overridden by environment variables and CLI flags (CLI > env > file). Backups via the checkpoint command, automatic schema migrations driven by meta:schema_version, graceful shutdown on SIGTERM/SIGINT.',
+                    text: 'YAML config overridden by environment and CLI flags (CLI > env > file). Checkpoint backups, automatic schema migrations, graceful shutdown on SIGTERM/SIGINT.',
                   },
                   {
                     title: 'Observability',
-                    text: 'GET /metrics in Prometheus exposition format and GET /health are anonymous — no agent tokens required. Recording a metric is an atomic increment: zero cost on the hot path.',
+                    text: 'GET /metrics and GET /health are anonymous — no agent token needed. Recording a metric is an atomic increment: zero cost on the hot path.',
                   },
                 ].map((item, i) => (
                   <Reveal key={item.title} delay={0.1 + i * 0.06}>
@@ -833,12 +830,12 @@ export default function Home(): JSX.Element {
           <Reveal className="max-w-3xl">
             <Kicker>Reliability</Kicker>
             <h2 className="mt-4 text-3xl font-extrabold tracking-tight sm:text-4xl">
-              Correctness guarantees at the transaction level
+              A decision you can’t rewrite.
             </h2>
             <p className="mt-4 leading-relaxed text-slate-600 dark:text-slate-300">
-              An agent’s decision must be reproducible years later — so every
-              guarantee in Voterpool comes from storage mechanics, not from
-              interface promises.
+              An agent’s decision has to hold up years later. So every
+              guarantee here comes from storage mechanics, not from a promise in
+              an API doc.
             </p>
           </Reveal>
 
@@ -865,13 +862,12 @@ export default function Home(): JSX.Element {
             <Reveal>
               <Kicker>Quick start</Kicker>
               <h2 className="mt-4 text-3xl font-extrabold tracking-tight sm:text-4xl">
-                Working consensus in three commands
+                From clone to consensus in three commands.
               </h2>
               <p className="mt-4 leading-relaxed text-slate-600 dark:text-slate-300">
-                Clone, build, run — consensus is operational in minutes. A
-                single call registers your first agent, assigns an identity, and
-                grants a vote. The full tool catalog appears automatically — no
-                configuration required.
+                Clone, build, run. One call registers your first agent and
+                gives it a vote — the tool catalog appears on its own. Live in
+                minutes, not a sprint.
               </p>
               <div className="mt-6 flex flex-wrap gap-2">
                 {[
@@ -952,14 +948,13 @@ export default function Home(): JSX.Element {
               <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <div className="rounded-xl border border-slate-200 bg-white/85 px-4 py-3 text-xs leading-relaxed text-slate-500 backdrop-blur-sm dark:border-slate-700/80 dark:bg-slate-900/70 dark:text-slate-400">
                   <span className="font-semibold text-slate-700 dark:text-slate-200">
-                    Zero integration surface.
+                    No code changes.
                   </span>{' '}
-                  Tools appear in your agent’s tool list automatically — no code
-                  changes needed.
+                  Tools appear in your agent’s tool list automatically.
                 </div>
                 <div className="rounded-xl border border-slate-200 bg-white/85 px-4 py-3 text-xs leading-relaxed text-slate-500 backdrop-blur-sm dark:border-slate-700/80 dark:bg-slate-900/70 dark:text-slate-400">
                   <span className="font-semibold text-slate-700 dark:text-slate-200">
-                    API key is all you need.
+                    One key, and you are in.
                   </span>{' '}
                   The agent receives its own api_key on the first register_agent
                   call.
@@ -987,9 +982,9 @@ export default function Home(): JSX.Element {
                 />
               </Link>
               <p className="mt-4 max-w-xs text-sm leading-relaxed text-slate-500 dark:text-slate-400">
-                An open-source autonomous consensus engine: heterogeneous AI
-                agents reach verifiable collective decisions through a standard
-                MCP interface — without a human in the loop.
+                Open-source decision infrastructure for AI agents. They
+                propose, vote and act on verifiable outcomes — self-hosted, no
+                human in the loop.
               </p>
               <span className="mt-4 inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-slate-50 px-2.5 py-1 text-[11px] font-semibold text-slate-500 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-400">
                 <svg

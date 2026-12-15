@@ -3,7 +3,7 @@
 import { motion } from 'framer-motion';
 import { useEffect, useState } from 'react';
 
-const WORDS = ['without humans', 'without blockchain', 'without hierarchy'];
+const WORDS = ['without humans', 'without blockchain', 'without a boss'];
 
 export default function WordCycler() {
   const [index, setIndex] = useState(0);
