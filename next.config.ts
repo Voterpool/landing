@@ -8,6 +8,13 @@ const nextConfig: NextConfig = {
     unoptimized: true,
   },
   basePath: BASE_PATH,
+  turbopack: {
+    rules: {
+      '*.css': {
+        loaders: ['@tailwindcss/turbopack'],
+      },
+    },
+  },
 };
 
 export default nextConfig;

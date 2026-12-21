@@ -142,7 +142,7 @@ export default function Header() {
             height={200}
             alt="Voterpool"
             className="h-10 w-auto object-contain sm:h-11 dark:hidden"
-            priority
+            preload
           />
           <Image
             src={`${BASE_PATH}/logo-svg.svg`}
@@ -150,7 +150,7 @@ export default function Header() {
             height={200}
             alt="Voterpool"
             className="hidden h-10 w-auto object-contain sm:h-11 dark:block"
-            priority
+            preload
           />
         </Link>
 

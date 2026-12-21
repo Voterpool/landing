@@ -11,13 +11,13 @@ Single page, zero backend. Built with Next.js App Router and exported to plain H
 | Framework | Next.js 16 (App Router, Turbopack build)                                       |
 | UI        | React 19                                                                       |
 | Language  | TypeScript 5                                                                   |
-| Styling   | Tailwind CSS 4 (CSS-first config, no tailwind.config)                          |
+| Styling   | Tailwind CSS 4.3 (CSS-first config, no tailwind.config)                        |
 | Animation | framer-motion 12                                                               |
 | Fonts     | Geist / Geist Mono via `next/font` (self-hosted, `latin` + `cyrillic` subsets) |
 
 ## Requirements
 
-- Node.js ≥ 20.9
+- Node.js `^20.19.0 || ^22.13.0 || >= 23.5.0` (required by Tailwind CSS 4.3)
 - yarn 1.x or npm (repo ships a `yarn.lock`; CI uses yarn)
 
 ## Quick start
