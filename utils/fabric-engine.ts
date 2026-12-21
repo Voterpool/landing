@@ -185,7 +185,12 @@ export function createFabricEngine(
     const gripC = FABRIC_CFG.grip;
     const waveC = FABRIC_CFG.wave;
     const wavesN = FABRIC_CFG.waves;
+    let minX = bw;
+    let maxX = -1;
+    let minY = bh;
+    let maxY = -1;
 
+    out.set(f);
     dispX.fill(0);
     dispY.fill(0);
     waveS.fill(0);
@@ -210,6 +215,10 @@ export function createFabricEngine(
       if (gx1 > bw - 1) gx1 = bw - 1;
       if (gy1 > bh - 1) gy1 = bh - 1;
       if (gx0 > gx1 || gy0 > gy1) continue;
+      minX = Math.min(minX, gx0);
+      maxX = Math.max(maxX, gx1);
+      minY = Math.min(minY, gy0);
+      maxY = Math.max(maxY, gy1);
 
       for (let py = gy0; py <= gy1; py++) {
         const wy = (py + 0.5) * worldPerBufY;
@@ -254,16 +263,11 @@ export function createFabricEngine(
     const bm1 = bw - 1;
     const bhm1 = bh - 1;
 
-    let di = 0;
-    let gi = 0;
-    for (let py = 0; py < bh; py++) {
-      for (let px = 0; px < bw; px++, di += 4, gi++) {
-        if (mask[gi] === 0) {
-          out[di] = f[di];
-          out[di + 1] = f[di + 1];
-          out[di + 2] = f[di + 2];
-          continue;
-        }
+    for (let py = minY; py <= maxY; py++) {
+      let gi = py * bw + minX;
+      let di = gi * 4;
+      for (let px = minX; px <= maxX; px++, di += 4, gi++) {
+        if (mask[gi] === 0) continue;
 
         let ox = dispX[gi];
         let oy = dispY[gi];
@@ -371,25 +375,37 @@ export function createFabricEngine(
   };
 
   const applyViewport = (w: number, h: number) => {
-    width = Math.max(1, w);
-    height = Math.max(1, h);
-    bw = Math.max(2, Math.round(width * scale));
-    bh = Math.max(2, Math.round(height * scale));
+    const nextWidth = Math.max(1, w);
+    const nextHeight = Math.max(1, h);
+    const nextBw = Math.max(2, Math.round(nextWidth * scale));
+    const nextBh = Math.max(2, Math.round(nextHeight * scale));
+    if (
+      img &&
+      width === nextWidth &&
+      height === nextHeight &&
+      bw === nextBw &&
+      bh === nextBh
+    ) return;
+    width = nextWidth;
+    height = nextHeight;
+    const needsBuffer = !img || bw !== nextBw || bh !== nextBh;
+    bw = nextBw;
+    bh = nextBh;
     worldPerBufX = width / bw;
     worldPerBufY = height / bh;
-    // ⚠️ Установка размера очищает backing store — поэтому сразу ниже
-    // идёт renderSync (главный фикс мерцания).
-    surface.setSize(bw, bh);
-    img = ctx.createImageData(bw, bh);
-    out = img.data;
-    const n = bw * bh;
-    field = new Uint8ClampedArray(n * 4);
-    dispX = new Float32Array(n);
-    dispY = new Float32Array(n);
-    waveS = new Float32Array(n);
-    mask = new Uint8Array(n);
-    for (let i = 3; i < field.length; i += 4) field[i] = 255;
-    for (let i = 3; i < out.length; i += 4) out[i] = 255;
+    if (needsBuffer) {
+      surface.setSize(bw, bh);
+      img = ctx.createImageData(bw, bh);
+      out = img.data;
+      const n = bw * bh;
+      field = new Uint8ClampedArray(n * 4);
+      dispX = new Float32Array(n);
+      dispY = new Float32Array(n);
+      waveS = new Float32Array(n);
+      mask = new Uint8Array(n);
+      for (let i = 3; i < field.length; i += 4) field[i] = 255;
+      for (let i = 3; i < out.length; i += 4) out[i] = 255;
+    }
     if (!mouseInit) {
       mouse.tx = width / 2;
       mouse.ty = height * 0.38;
@@ -423,7 +439,7 @@ export function createFabricEngine(
   // ── Основной цикл ──
   const frame = (now: number) => {
     raf = 0;
-    if (!img) return;
+    if (!img || disposed || hidden) return;
 
     // FPS-потолок
     if (PERF_CFG.maxFps > 0 && lastFrame !== 0) {
@@ -525,7 +541,7 @@ export function createFabricEngine(
       return; // wake() перезапустит цикл
     }
 
-    raf = hooks.schedule(frame);
+    if (raf === 0) raf = hooks.schedule(frame);
   };
 
   return {

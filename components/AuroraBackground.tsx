@@ -52,6 +52,7 @@ export default function AuroraBackground() {
     let worker: Worker | null = null;
     let engine: FabricEngine | null = null;
     let api: Api | null = null;
+    let { width, height } = host.getBoundingClientRect();
 
     if (canWorker) {
       const w = new Worker(
@@ -66,8 +67,8 @@ export default function AuroraBackground() {
         {
           type: 'init',
           canvas: off,
-          width: window.innerWidth,
-          height: window.innerHeight,
+          width,
+          height,
           reduced,
           theme: currentThemeName(),
         },
@@ -109,7 +110,7 @@ export default function AuroraBackground() {
           theme: (theme) => e.setTheme(theme),
           visibility: (hidden) => e.setHidden(hidden),
         };
-        e.setViewport(window.innerWidth, window.innerHeight);
+        e.setViewport(width, height);
       }
     }
 
@@ -125,12 +126,18 @@ export default function AuroraBackground() {
       const t = e.touches[0];
       if (t) api!.pointer(t.clientX, t.clientY);
     };
-    const onResize = () => api!.viewport(window.innerWidth, window.innerHeight);
+    const onResize = () => {
+      const bounds = host.getBoundingClientRect();
+      if (bounds.width === width && bounds.height === height) return;
+      ({ width, height } = bounds);
+      api!.viewport(width, height);
+    };
     const onVis = () => api!.visibility(document.hidden);
+    const resizeObserver = new ResizeObserver(onResize);
+    resizeObserver.observe(host);
 
     window.addEventListener('mousemove', onMove, { passive: true });
     window.addEventListener('touchmove', onTouch, { passive: true });
-    window.addEventListener('resize', onResize);
     document.addEventListener('visibilitychange', onVis);
 
     const themeObserver = new MutationObserver(() =>
@@ -144,7 +151,7 @@ export default function AuroraBackground() {
     return () => {
       window.removeEventListener('mousemove', onMove);
       window.removeEventListener('touchmove', onTouch);
-      window.removeEventListener('resize', onResize);
+      resizeObserver.disconnect();
       document.removeEventListener('visibilitychange', onVis);
       themeObserver.disconnect();
       if (worker) worker.terminate();
@@ -157,7 +164,7 @@ export default function AuroraBackground() {
     <div
       ref={hostRef}
       aria-hidden
-      className="pointer-events-none fixed inset-0 -z-10 overflow-hidden"
+      className="aurora-background pointer-events-none fixed inset-0 -z-10 overflow-hidden"
     />
   );
 }
